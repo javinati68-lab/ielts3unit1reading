@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: IELTS 3 Unit 1 Reading</title>
+  <!-- Google Font: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for Results Dashboard -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            barcaBlue: '#004D98',
+            barcaBlueDark: '#00356B',
+            barcaGarnet: '#A50044',
+            barcaGarnetDark: '#7C0033',
+            barcaGold: '#EDBB00',
+            barcaGoldLight: '#FFD533',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --barca-blue: #004D98;
+      --barca-garnet: #A50044;
+      --barca-gold: #EDBB00;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* FC Barcelona Diagonal / Striped subtle header accent */
+    .barca-stripe-bg {
+      background: linear-gradient(135deg, #004D98 0%, #004D98 35%, #A50044 65%, #A50044 100%);
+    }
+
+    .barca-border-top {
+      border-top: 4px solid #EDBB00;
+    }
+
+    /* Shiny Glowing Blue Border requested for all inputs, textareas, selects, Name & Date */
+    .shiny-blue {
+      border: 2px solid #00a8ff !important;
+      box-shadow: 0 0 10px rgba(0, 168, 255, 0.5), inset 0 0 4px rgba(0, 168, 255, 0.2) !important;
+      border-radius: 0.75rem;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+      outline: none;
+    }
+    .shiny-blue:focus {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 16px rgba(0, 168, 255, 0.85), inset 0 0 6px rgba(56, 189, 248, 0.35) !important;
+    }
+    .shiny-blue:disabled {
+      opacity: 0.82;
+      cursor: not-allowed;
+    }
+
+    /* Animated subtle shimmer on progress bar */
+    @keyframes progressShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #EDBB00 0%, #fff08a 50%, #EDBB00 100%);
+      background-size: 200% 100%;
+      animation: progressShimmer 3s linear infinite;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Section visibility & smooth fade */
+    .activity-section {
+      display: none;
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+    .activity-section.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Images fit completely and correctly */
+    .worksheet-img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border-radius: 0.75rem;
+    }
+
+    /* Clickable sentences for Tasks 8 & 12 */
+    .sentence-btn {
+      display: inline;
+      text-align: left;
+      padding: 2px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sentence-btn:hover:not(.locked) {
+      background-color: rgba(0, 168, 255, 0.18);
+    }
+    .sentence-btn.selected {
+      background-color: rgba(0, 168, 255, 0.28);
+      text-decoration: underline;
+      text-decoration-color: #00a8ff;
+      text-decoration-thickness: 3px;
+      font-weight: 600;
+    }
+    .sentence-btn.correct-sentence {
+      background-color: rgba(34, 197, 94, 0.25) !important;
+      text-decoration: underline;
+      text-decoration-color: #16a34a;
+      text-decoration-thickness: 3px;
+      font-weight: 700;
+    }
+    .sentence-btn.wrong-sentence {
+      background-color: rgba(239, 68, 68, 0.25) !important;
+      text-decoration: line-through;
+      text-decoration-color: #dc2626;
+      text-decoration-thickness: 2px;
+    }
+    .sentence-btn.locked {
+      cursor: not-allowed;
+    }
+
+    /* Dark mode date calendar icon fix */
+    .dark input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
+
+    /* Option card styling */
+    .option-card {
+      transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .option-card:hover:not(.locked) {
+      transform: translateX(2px);
+    }
+
+    /* Print Styles - starts cleanly at the top of the page */
+    @media print {
+      @page { margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print, header, nav, #sectionNavPills, .section-nav-buttons, #toastContainer {
+        display: none !important;
+      }
+      #resultsDashboard {
+        display: block !important;
+        position: static !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .activity-section {
+        display: none !important;
+      }
+      canvas {
+        max-height: 280px !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (No alert()) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- Fixed / Sticky Top Header -->
+  <header class="sticky top-0 z-40 barca-stripe-bg text-white shadow-xl border-b-4 border-barcaGold no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Title & Crest Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-barcaGold text-barcaBlueDark font-display font-extrabold flex items-center justify-center shadow-md shrink-0 text-sm sm:text-base border-2 border-white">
+            FCB
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display font-extrabold text-sm sm:text-lg md:text-xl leading-tight truncate">
+              Mr. Rocha’s English Class: IELTS 3 Unit 1 Reading
+            </h1>
+            <p class="text-[11px] sm:text-xs text-blue-100 font-medium truncate">
+              Interactive Reading &amp; Academic Skills Worksheet • Blaugrana Edition
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Action Buttons -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Dark / Light Mode Toggle -->
+          <button id="themeToggleBtn" type="button" onclick="toggleTheme()"
+            class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-semibold flex items-center gap-1.5 border border-white/30"
+            aria-label="Toggle Dark or Light Mode">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel" class="hidden sm:inline">Dark Mode</span>
+          </button>
+
+          <!-- Submit Worksheet Button (Always Clickable) -->
+          <button id="headerSubmitBtn" type="button" onclick="submitWorksheet()"
+            class="px-3.5 py-2 rounded-xl bg-barcaGold hover:bg-barcaGoldLight text-barcaBlueDark font-extrabold text-xs sm:text-sm shadow-lg active:scale-95 transition flex items-center gap-1.5 border-2 border-white/70">
+            <span>📊</span>
+            <span>Submit Worksheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 bg-black/30 rounded-full h-3 overflow-hidden border border-white/25">
+          <div id="progressBarFill" class="progress-bar-fill h-full rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="progressText" class="text-xs font-bold text-barcaGold whitespace-nowrap">0 / 18 Checked (0%)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Jump Pills Bar -->
+  <div id="sectionNavPills" class="bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 overflow-x-auto">
+      <div id="navPillsContainer" class="flex items-center gap-1.5 min-w-max">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ==================== INTRODUCTION SECTION ==================== -->
+    <section id="sec-0" class="activity-section active" data-section-title="Intro">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+        <!-- Welcome Banner -->
+        <div class="barca-stripe-bg p-6 sm:p-8 text-white barca-border-top">
+          <span class="inline-block px-3 py-1 rounded-full bg-barcaGold text-barcaBlueDark text-xs font-extrabold uppercase tracking-wider mb-3">
+            IELTS 3 • Unit 1 Reading
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
+            Welcome to Mr. Rocha’s English Class
+          </h2>
+          <p class="mt-2 text-blue-100 text-sm sm:text-base max-w-2xl">
+            Complete each interactive reading task carefully. Click <strong>Check Answers</strong> inside every task to see your feedback and lock your answer. You can click <strong>Submit Worksheet</strong> at any time to view your colorful results dashboard.
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-6">
+          <!-- Name & Date Inputs (Shiny Blue Border) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 bg-slate-50 dark:bg-slate-800/70 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div>
+              <label for="studentName" class="block text-sm font-bold text-barcaBlue dark:text-sky-300 mb-2">
+                👤 Student Full Name
+              </label>
+              <input id="studentName" type="text" placeholder="Type your full name here..."
+                class="shiny-blue w-full px-4 py-3 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium placeholder-slate-400" />
+            </div>
+            <div>
+              <label for="studentDate" class="block text-sm font-bold text-barcaBlue dark:text-sky-300 mb-2">
+                📅 Select Date (Dropdown Calendar)
+              </label>
+              <input id="studentDate" type="date"
+                class="shiny-blue w-full px-4 py-3 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium" />
+            </div>
+          </div>
+
+          <!-- Image 1 ONLY in Introduction -->
+          <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+            <img src="Image1.jpg" alt="Unit 1 Introduction Visual (Image1.jpg)" class="worksheet-img shadow-md"
+              onerror="handleImageError(this, 'Image1.jpg', 'Introduction Unit Cover Image')" />
+          </div>
+
+          <!-- Learning Objectives -->
+          <div class="bg-gradient-to-br from-barcaBlue/10 to-barcaGarnet/10 dark:from-barcaBlue/25 dark:to-barcaGarnet/25 rounded-2xl p-5 sm:p-6 border-l-4 border-barcaGold">
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-barcaBlue dark:text-barcaGold mb-3">
+              ⚽ IN THIS UNIT YOU WILL LEARN HOW TO
+            </h3>
+            <ul class="space-y-2.5 text-slate-800 dark:text-slate-100 font-medium text-sm sm:text-base">
+              <li class="flex items-start gap-2.5">
+                <span class="text-barcaGarnet dark:text-barcaGold font-bold">✓</span>
+                <span>deal with matching headings tasks</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-barcaGarnet dark:text-barcaGold font-bold">✓</span>
+                <span>identify the main idea of a paragraph</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-barcaGarnet dark:text-barcaGold font-bold">✓</span>
+                <span>understand the meaning of prefixes.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Navigation -->
+          <div class="section-nav-buttons flex justify-end pt-2">
+            <button type="button" onclick="goToSection(1)"
+              class="px-6 py-3 rounded-xl bg-barcaBlue hover:bg-barcaBlueDark text-white font-bold shadow-lg active:scale-95 transition flex items-center gap-2">
+              <span>Start Task 1</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DYNAMIC TASKS CONTAINER (Tasks 1 - 18) ==================== -->
+    <div id="tasksContainer"></div>
+
+    <!-- ==================== RESULTS & ANALYTICS DASHBOARD ==================== -->
+    <section id="resultsDashboard" class="hidden mt-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden border-2 border-barcaGold">
+        <!-- Dashboard Header -->
+        <div class="barca-stripe-bg p-6 sm:p-8 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-barcaGold text-barcaBlueDark text-xs font-extrabold uppercase tracking-wider mb-2">
+                Official Performance Report
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold">
+                Mr. Rocha’s English Class: Results Dashboard
+              </h2>
+              <p id="reportMeta" class="mt-1 text-blue-100 text-sm font-medium">
+                IELTS 3 Unit 1 Reading
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button type="button" onclick="window.print()"
+                class="px-4 py-2.5 rounded-xl bg-barcaGold hover:bg-barcaGoldLight text-barcaBlueDark font-extrabold text-sm shadow-lg active:scale-95 transition flex items-center gap-2">
+                <span>🖨️</span>
+                <span>Print Results</span>
+              </button>
+              <button type="button" onclick="closeResultsDashboard()"
+                class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/30 active:scale-95 transition">
+                ← Back to Worksheet
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-8">
+          <!-- Student Info & Top KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print-break-inside-avoid">
+            <div class="p-4 rounded-2xl bg-blue-50 dark:bg-slate-800 border-l-4 border-barcaBlue">
+              <p class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Overall Score</p>
+              <p id="kpiScore" class="font-display text-3xl font-extrabold text-barcaBlue dark:text-sky-300 mt-1">0 / 0</p>
+              <p id="kpiPercent" class="text-sm font-bold text-slate-700 dark:text-slate-200 mt-0.5">0%</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 dark:bg-slate-800 border-l-4 border-barcaGarnet">
+              <p class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Performance Grade</p>
+              <p id="kpiGrade" class="font-display text-3xl font-extrabold text-barcaGarnet dark:text-rose-400 mt-1">-</p>
+              <p id="kpiBadge" class="text-sm font-bold text-slate-700 dark:text-slate-200 mt-0.5">Keep Training!</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-slate-800 border-l-4 border-barcaGold">
+              <p class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Activities Completed</p>
+              <p id="kpiCompleted" class="font-display text-3xl font-extrabold text-amber-600 dark:text-barcaGold mt-1">0 / 18</p>
+              <p id="kpiStatus" class="text-sm font-bold text-slate-700 dark:text-slate-200 mt-0.5">In Progress</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-slate-800 border-l-4 border-emerald-500">
+              <p class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Student &amp; Date</p>
+              <p id="kpiStudent" class="font-display text-lg font-extrabold text-emerald-700 dark:text-emerald-400 mt-1 truncate">Student</p>
+              <p id="kpiDate" class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-0.5">No date selected</p>
+            </div>
+          </div>
+
+          <!-- Colorful Charts Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 print-break-inside-avoid">
+            <!-- Bar Chart: Scores by Task -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 lg:col-span-2">
+              <h3 class="font-display font-bold text-lg text-barcaBlue dark:text-sky-300 mb-3">
+                📊 Score Breakdown by Task (Tasks 1–18)
+              </h3>
+              <div class="relative h-64 sm:h-72 w-full">
+                <canvas id="tasksBarChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Doughnut Chart: Correct / Incorrect / Unanswered -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+              <h3 class="font-display font-bold text-lg text-barcaGarnet dark:text-rose-400 mb-3">
+                🍩 Overall Answer Distribution
+              </h3>
+              <div class="relative h-64 w-full">
+                <canvas id="distributionDoughnutChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Horizontal Bar Chart: Skill Mastery -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+              <h3 class="font-display font-bold text-lg text-amber-600 dark:text-barcaGold mb-3">
+                🎯 IELTS Skill Mastery
+              </h3>
+              <div class="relative h-64 w-full">
+                <canvas id="skillsHorizontalChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overall Feedback Box -->
+          <div id="overallFeedbackBox" class="p-5 rounded-2xl bg-gradient-to-r from-barcaBlue/10 via-white to-barcaGarnet/10 dark:from-barcaBlue/25 dark:via-slate-800 dark:to-barcaGarnet/25 border-2 border-barcaBlue/30 dark:border-sky-400/30 print-break-inside-avoid">
+            <h3 class="font-display font-extrabold text-lg text-barcaBlue dark:text-barcaGold mb-1">
+              💬 Coach’s Feedback from Mr. Rocha
+            </h3>
+            <p id="overallFeedbackText" class="text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed"></p>
+          </div>
+
+          <!-- 8 Specific Actionable Recommendations -->
+          <div class="print-break-inside-avoid">
+            <h3 class="font-display font-extrabold text-xl text-barcaGarnet dark:text-rose-400 mb-4 flex items-center gap-2">
+              <span>🚀</span>
+              <span>8 Specific Recommendations Based on Your Results</span>
+            </h3>
+            <div id="recommendationsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Activity-by-Activity Summary Table -->
+          <div class="print-break-inside-avoid">
+            <h3 class="font-display font-extrabold text-lg text-barcaBlue dark:text-sky-300 mb-3">
+              📋 Detailed Activity-by-Activity Score Summary
+            </h3>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead class="bg-barcaBlue text-white">
+                  <tr>
+                    <th class="p-3 font-bold">Task</th>
+                    <th class="p-3 font-bold">Focus Skill</th>
+                    <th class="p-3 font-bold text-center">Status</th>
+                    <th class="p-3 font-bold text-center">Score</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsTableBody" class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                  <!-- Populated dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-barcaBlueDark text-blue-100 text-center py-4 px-3 text-xs border-t-4 border-barcaGarnet no-print">
+    <p class="font-semibold">Mr. Rocha’s English Class • IELTS 3 Unit 1 Reading • Built for Desktop, Tablet &amp; Mobile</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // STATE & DATA
+    // =========================================================================
+    let currentSection = 0; // 0 = Intro, 1..18 = Tasks
+    const checkedTasks = {}; // { 1: true, ... }
+    const taskScores = {};   // { 1: { earned, max, skill, status } }
+    let charts = { bar: null, doughnut: null, skills: null };
+
+    const LONGYEARBYEN_SENTENCES = [
+      "Longyearbyen, Spitsbergen, in the Svalbard Archipelago of Norway, holds the record for being the furthest north city in the world, boasting the world's most northerly school, airport and university.",
+      "But what really sets it apart is that it can also lay claim to some of the world's strangest rules.",
+      "In Longyearbyen, for example, it has been forbidden to die since 1950, the year in which scientists discovered that bodies simply cannot decompose there - the cold is too extreme.",
+      "To this day, anyone found ill or dying is not given the chance to pass away, and is instead immediately taken by airplane or ship to another part of Norway so that they can die and be buried safely.",
+      "But it doesn't end there.",
+      "Aside from prohibiting death, there are more peculiar rules and freedoms in Longyearbyen.",
+      "Residents are permitted to openly walk the streets with high-powered guns (there are 3,000 polar bears living locally).",
+      "At the same time, no one is allowed to own any cats, which are forbidden because they are a danger to the bird population."
+    ];
+    const LONGYEARBYEN_CORRECT_IDX = 1;
+
+    const MARLOTH_SENTENCES = [
+      "In fact the only fence permitted in the town was built by the local authority, interestingly, with the aim of keeping humans out of the park, rather than containing the animals inside.",
+      "Consequently, it is not unusual to see giraffes or elephants causing traffic jams, for example, and even predator attacks on humans are unnervingly common - a lion was recently said to have mauled and eaten an escaping burglar.",
+      "Yet even after this, while some residents then called for all lions to be rounded up and shot, others suggested that they be allowed to walk the thoroughfares as a type of crime control, after an increase in the number of burglaries.",
+      "Everywhere in Marloth Park, a wary understanding exists between man and beast."
+    ];
+    const MARLOTH_CORRECT_IDX = 3;
+
+    const PREFIX_LIST = [
+      { key: "post", label: "post-", meaning: "after, behind", examples: "postgraduate, post-mortem, postpone" },
+      { key: "fore", label: "for-/fore-", meaning: "before", examples: "forecast, forward, forehead" },
+      { key: "sub", label: "sub-", meaning: "under, below", examples: "submarine, subway, subtitle" },
+      { key: "multi", label: "multi-", meaning: "many, much", examples: "multinational, multiply, multicultural" },
+      { key: "anti", label: "anti-", meaning: "against, opposite", examples: "antivirus, antiseptic, antiperspirant" },
+      { key: "mis", label: "mis-", meaning: "wrong, bad, badly", examples: "misunderstand, misjudge, misspell" },
+      { key: "non", label: "non-", meaning: "not", examples: "non-profit, non-fiction, nonsense" },
+      { key: "pre", label: "pre-", meaning: "before", examples: "preview, prepay, prejudge" },
+      { key: "over", label: "over-", meaning: "above, too much", examples: "overload, overtake, oversleep" },
+      { key: "under", label: "under-", meaning: "below, not enough", examples: "underwater, underwear, underage" }
+    ];
+
+    const CAHOKIA_HEADINGS = [
+      { val: "i", text: "i  The benefits of collaboration" },
+      { val: "ii", text: "ii  A forerunner of the modern metropolis" },
+      { val: "iii", text: "iii  A period of intense activity and plans completed" },
+      { val: "iv", text: "iv  A clear contrast between then and now" },
+      { val: "v", text: "v  The rise and mysterious decline of Cahokia" },
+      { val: "vi", text: "vi  An archaeological theory to explain Cahokia's development" },
+      { val: "vii", text: "vii  The light and dark of archaeological finds" },
+      { val: "viii", text: "viii  A city completely unlike any of its contemporaries" }
+    ];
+
+    const CAHOKIA_PARAGRAPHS = [
+      {
+        id: 1, letter: "A", ans: "ii",
+        text: "A thousand years ago the Mississippians, a diverse group of Native Americans who lived in the area which is today known as the southeastern United States, took a small village on the Mississippi River and turned it into one of the world's first great urban centres. Cahokia, as it has been called by archaeologists, became as large as London was in the 11th century, and some would argue that it was just as forward-looking and prosperous as its European equivalents. Sophisticated, cosmopolitan and ahead of its time, Cahokia was at the heart of ancient society in North America; an ancestor of today's capital cities."
+      },
+      {
+        id: 2, letter: "B", ans: "vi",
+        text: "In one respect in particular, Cahokia was quite unusual compared to other cities around at the same time. Archaeologists working on the site have found enough evidence over the past fifty years to conclude that, at a certain time, around 35% of the population were not from Cahokia at all; it seems that many of the tribes that lived all along the Mississippi River at some point began to relocate to Cahokia. These researchers have been unable to find more than a handful of other examples of such relocation of tribes, but they do know that something about Cahokia attracted thousands of people to this regional centre. And that, they postulated, appears to have been thanks to a small group of planners who one day decided to redesign the entire village."
+      },
+      {
+        id: 3, letter: "C", ans: "iii",
+        text: "After the redesigns of the village were put in place, the Native Americans at Cahokia worked with tireless determination to carry them out. Over the course of a few decades, they transported huge volumes of soil from the nearby countryside to create 120 huge mounds of earth, the biggest of which rose to one hundred feet. On top of these, they built a vast urban environment, complete with a vibrant town centre, municipal buildings, and a fifty-acre plaza at the foot of the biggest mound. What makes it even more impressive to our modern imaginations is that, with no machinery then, they used their bare hands and woven baskets to dig up and carry the soil from the surrounding regions back to their city in-waiting. Eventually, after these efforts, the vision of the city planners was fulfilled, but even they could not have predicted how popular Cahokia would become."
+      },
+      {
+        id: 4, letter: "D", ans: "v",
+        text: "From this period on, Cahokia was alive with intense activity, and grew in size every year, partly because of the co-operation between the residents. While the men busied themselves with manual work, like constructing new buildings, or hunting and fishing in the forests and rivers within a day's walk of the city, the women made sure that the fields stayed healthy and grew crops, and the homes were kept clean. In many ways, it seems to have been the ideal place to live, and one with an exciting and prosperous future ahead of it. And yet, having become a major population centre around AD 1050, by 1350 it had been almost completely abandoned. Somewhere in the course of 300 years, something happened to Cahokia to cause this, but it is an enigma that even archaeologists or historians themselves struggle to resolve."
+      },
+      {
+        id: 5, letter: "E", ans: "viii",
+        text: "This rather curious state of affairs exists today because researchers have never found a single piece of evidence that can conclusively explain why the residents left. Academics who have studied other Native American sites have always found weapons of war buried deep underground. And yet, the bows, arrows and swords that littered the ground at these other sites were nowhere to be seen at Cahokia. Other factors, such as disease or colonisation from European invasion, do not seem to be possible in this case, as common as they were elsewhere at that time. The absence of definitive theories as to Cahokia's decline is highly unusual, but then again, Cahokia was no ordinary city and perhaps comparisons with other urban centres of the time cannot be made."
+      },
+      {
+        id: 6, letter: "F", ans: "vii",
+        text: "While academics remain bemused as to why the residents fled the city, we can still marvel at the individual artefacts that archaeologists have discovered: the jewelry worn, the pots used to cook in, the small workshop at the base of one of the mounds. That said, there is also a more unpleasant side to their investigations. Human sacrifice, it seems, was a common fact of life in Cahokia; even if we cannot be sure whether this was for religious or for other reasons, we can have no doubt that it happened frequently. The bodies of hundreds of people, mostly young women, have been found buried in mass graves, and the way in which they died was often horrific. A somber reminder that even 'advanced' city states had their shadowy sides."
+      }
+    ];
+
+    const TASK_META = [
+      { id: 1, skill: "Articles", max: 1, title: "Articles in Geographical Features" },
+      { id: 2, skill: "Articles", max: 1, title: "Writing with Articles" },
+      { id: 3, skill: "Matching Headings", max: 1, title: "Predicting from a Title" },
+      { id: 4, skill: "Matching Headings", max: 1, title: "Auroville Topic Sentence" },
+      { id: 5, skill: "Main Idea", max: 1, title: "Auroville Full Paragraph" },
+      { id: 6, skill: "Matching Headings", max: 1, title: "Longyearbyen Opening Sentence" },
+      { id: 7, skill: "Matching Headings", max: 1, title: "Longyearbyen Full Paragraph" },
+      { id: 8, skill: "Main Idea", max: 1, title: "Identify Topic Sentence (Longyearbyen)" },
+      { id: 9, skill: "Matching Headings", max: 3, title: "Marloth Park Paraphrasing" },
+      { id: 10, skill: "Matching Headings", max: 1, title: "Adverbs & Adjectives in Headings" },
+      { id: 11, skill: "Matching Headings", max: 1, title: "Marloth Park Final Heading" },
+      { id: 12, skill: "Main Idea", max: 1, title: "Identify Topic Sentence (Marloth Park)" },
+      { id: 13, skill: "Main Idea", max: 1, title: "Hallstat Main Idea Notes" },
+      { id: 14, skill: "Matching Headings", max: 1, title: "Hallstat Correct Heading" },
+      { id: 15, skill: "Prefixes", max: 3, title: "Prefixes in Headings" },
+      { id: 16, skill: "Prefixes", max: 10, title: "Prefix Meanings & Examples" },
+      { id: 17, skill: "Prefixes", max: 4, title: "Word Formation with Prefixes" },
+      { id: 18, skill: "Matching Headings", max: 6, title: "Exam Skills: Cahokia" }
+    ];
+
+    // =========================================================================
+    // HELPER FUNCTIONS
+    // =========================================================================
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-600 text-white border-emerald-400",
+        error: "bg-rose-600 text-white border-rose-400",
+        info: "bg-barcaBlue text-white border-barcaGold"
+      };
+      el.className = `px-4 py-3 rounded-xl shadow-xl border-2 text-sm font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function handleImageError(img, filename, label) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "w-full p-6 rounded-xl border-2 border-dashed border-barcaBlue/50 dark:border-sky-400/50 bg-blue-50/60 dark:bg-slate-800 text-center";
+      wrapper.innerHTML = `
+        <div class="text-3xl mb-2">🖼️</div>
+        <p class="font-bold text-barcaBlue dark:text-sky-300 text-sm">${label}</p>
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Place <strong>${filename}</strong> in the same folder as this HTML file to display it automatically.</p>
+      `;
+      img.replaceWith(wrapper);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle("dark");
+      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = isDark ? "Light Mode" : "Dark Mode";
+      localStorage.setItem("rochaTheme", isDark ? "dark" : "light");
+      // Refresh charts if results dashboard is open
+      if (!document.getElementById("resultsDashboard").classList.contains("hidden")) {
+        renderCharts();
+      }
+    }
+
+    function goToSection(idx) {
+      document.getElementById("resultsDashboard").classList.add("hidden");
+      document.querySelectorAll(".activity-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(`sec-${idx}`);
+      if (target) {
+        target.classList.add("active");
+        currentSection = idx;
+      }
+      updateNavPills();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildNavPills() {
+      const container = document.getElementById("navPillsContainer");
+      let html = `<button type="button" id="pill-0" onclick="goToSection(0)" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">Intro</button>`;
+      for (let i = 1; i <= 18; i++) {
+        html += `<button type="button" id="pill-${i}" onclick="goToSection(${i})" class="pill-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">T${i}</button>`;
+      }
+      container.innerHTML = html;
+      updateNavPills();
+    }
+
+    function updateNavPills() {
+      for (let i = 0; i <= 18; i++) {
+        const pill = document.getElementById(`pill-${i}`);
+        if (!pill) continue;
+        const isActive = (i === currentSection);
+        const isChecked = !!checkedTasks[i];
+        let cls = "pill-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap border ";
+        if (i === 0) cls = "pill-btn px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap border ";
+        if (isActive) {
+          cls += "bg-barcaGold text-barcaBlueDark border-barcaGold shadow-sm";
+        } else if (isChecked) {
+          cls += "bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-900/50 dark:text-emerald-300 dark:border-emerald-700";
+        } else {
+          cls += "bg-slate-100 text-slate-700 border-slate-200 hover:bg-barcaBlue hover:text-white dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700";
+        }
+        pill.className = cls;
+      }
+    }
+
+    function updateProgress() {
+      const done = Object.keys(checkedTasks).length;
+      const pct = Math.round((done / 18) * 100);
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `${done} / 18 Checked (${pct}%)`;
+      updateNavPills();
+    }
+
+    function lockSectionInputs(taskId) {
+      const sec = document.getElementById(`sec-${taskId}`);
+      if (!sec) return;
+      sec.querySelectorAll("input, textarea, select").forEach(el => el.disabled = true);
+      sec.querySelectorAll(".check-btn").forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add("opacity-60", "cursor-not-allowed");
+        btn.innerHTML = "🔒 Answers Checked & Locked";
+      });
+      sec.querySelectorAll(".option-card").forEach(card => card.classList.add("locked"));
+      sec.querySelectorAll(".sentence-btn").forEach(btn => btn.classList.add("locked"));
+    }
+
+    function navButtonsHtml(taskId) {
+      const prevBtn = `<button type="button" onclick="goToSection(${taskId - 1})" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-bold transition active:scale-95 flex items-center gap-1.5"><span>←</span><span>Previous Activity</span></button>`;
+      const nextBtn = taskId < 18
+        ? `<button type="button" onclick="goToSection(${taskId + 1})" class="px-5 py-2.5 rounded-xl bg-barcaBlue hover:bg-barcaBlueDark text-white font-bold shadow-md transition active:scale-95 flex items-center gap-1.5"><span>Next Activity</span><span>→</span></button>`
+        : `<button type="button" onclick="submitWorksheet()" class="px-5 py-2.5 rounded-xl bg-barcaGold hover:bg-barcaGoldLight text-barcaBlueDark font-extrabold shadow-md transition active:scale-95 flex items-center gap-1.5"><span>Finish &amp; Submit Worksheet</span><span>📊</span></button>`;
+      return `<div class="section-nav-buttons flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-700">${prevBtn}${nextBtn}</div>`;
+    }
+
+    function wrapTaskCard(taskId, skill, heading, bodyHtml) {
+      return `
+      <section id="sec-${taskId}" class="activity-section" data-section-title="Task ${taskId}">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+          <div class="bg-gradient-to-r from-barcaBlue to-barcaBlueDark px-5 sm:px-7 py-4 text-white flex flex-wrap items-center justify-between gap-2 border-b-4 border-barcaGarnet">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-barcaGold text-barcaBlueDark font-display font-extrabold text-sm">Task ${taskId}</span>
+              <h2 class="font-display font-bold text-base sm:text-xl">${heading}</h2>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/25">${skill}</span>
+          </div>
+          <div class="p-5 sm:p-7 space-y-5">
+            ${bodyHtml}
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" id="check-btn-${taskId}" onclick="checkTask(${taskId})"
+                class="check-btn px-6 py-3 rounded-xl bg-barcaGarnet hover:bg-barcaGarnetDark text-white font-extrabold shadow-lg active:scale-95 transition flex items-center gap-2">
+                <span>✅</span>
+                <span>Check Answers</span>
+              </button>
+            </div>
+            <div id="feedback-${taskId}" class="hidden rounded-2xl p-4 sm:p-5 border-2 text-sm sm:text-base"></div>
+            ${navButtonsHtml(taskId)}
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function radioGroupHtml(name, options) {
+      return `<div class="space-y-2.5">` + options.map(opt => `
+        <label class="option-card flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 cursor-pointer">
+          <input type="radio" name="${name}" value="${opt.val}" class="mt-1 w-4 h-4 accent-barcaBlue shrink-0" />
+          <span class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100"><strong class="text-barcaBlue dark:text-sky-300">${opt.val}.</strong> ${opt.text}</span>
+        </label>
+      `).join("") + `</div>`;
+    }
+
+    // =========================================================================
+    // RENDER ALL 18 TASKS
+    // =========================================================================
+    function renderAllTasks() {
+      const container = document.getElementById("tasksContainer");
+      let html = "";
+
+      // Task 1
+      html += wrapTaskCard(1, "Articles", "Articles in Geographical Features", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Read the paragraph below about the island of Mallorca. With a partner, discuss why some of the nouns are preceded by <strong>the</strong>, and others have no article. Do you know any other article rules for geographical features?</p>
+        <div class="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base leading-relaxed">
+          Mallorca, the biggest of the Balearic Islands, is situated in the Mediterranean Sea, some 300km from the Valencian coast of Spain, and is an exciting mix of urban energy, rural adventure and coastal calm. Although it isn't popular with the Spanish as a tourist destination, it annually welcomes people from all over Europe (particularly from the United Kingdom, France and Germany), who may head for Alcudia Beach, or go hiking in the Tramuntanas, a mountain range that runs from the northeast to the southwest of the island. The busy capital city, Palma de Mallorca, contrasts entirely with the traditional rural towns and villages in the heart of the island, such as Algaida or Binissalem.
+        </div>
+        <div>
+          <label for="t1-notes" class="block text-sm font-bold text-barcaBlue dark:text-sky-300 mb-2">Your discussion notes &amp; article rules:</label>
+          <textarea id="t1-notes" rows="4" placeholder="Write down when we use 'the' vs. no article for geographical features..."
+            class="shiny-blue w-full p-3.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"></textarea>
+        </div>
+      `);
+
+      // Task 2
+      html += wrapTaskCard(2, "Articles", "Write About a Geographical Area", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Think of a geographical area in your country and write a short paragraph like the one above, paying special attention to the correct use of articles. Swap your paragraph with a partner and correct each other's work where necessary.</p>
+        <div>
+          <label for="t2-notes" class="block text-sm font-bold text-barcaBlue dark:text-sky-300 mb-2">Your paragraph:</label>
+          <textarea id="t2-notes" rows="6" placeholder="Write your paragraph here (include countries, cities, seas/rivers, mountains, beaches, or regions)..."
+            class="shiny-blue w-full p-3.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"></textarea>
+        </div>
+      `);
+
+      // Task 3 (Image2)
+      html += wrapTaskCard(3, "Matching Headings", "Predict from a Title", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Look at this title and discuss with a partner what you might expect to read in the passage.</p>
+        <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+          <img src="Image2.jpg" alt="Task 3 Passage Title (Image2.jpg)" class="worksheet-img shadow-md"
+            onerror="handleImageError(this, 'Image2.jpg', 'Task 3 Title Image')" />
+        </div>
+        <div>
+          <label for="t3-notes" class="block text-sm font-bold text-barcaBlue dark:text-sky-300 mb-2">Your predictions:</label>
+          <textarea id="t3-notes" rows="3" placeholder="What topics, cities, or ideas do you expect to read about?"
+            class="shiny-blue w-full p-3.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"></textarea>
+        </div>
+      `);
+
+      // Task 4 (Image3)
+      html += wrapTaskCard(4, "Matching Headings", "Auroville Topic Sentence", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Read the first sentence of a paragraph about the city of Auroville, India. It is the topic sentence. Which of the three options seems to be the most likely heading? Why?</p>
+        <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base italic leading-relaxed">
+          "In today's world of conflict, greed and constant struggles for power, Auroville - aka 'the City of Dawn' - claims on its website that it was planned and built to create the ultimate model of unity, peace and harmony that can be projected across all humanity."
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+          <img src="Image3.jpg" alt="Auroville City (Image3.jpg)" class="worksheet-img shadow-md"
+            onerror="handleImageError(this, 'Image3.jpg', 'Task 4 Auroville Image')" />
+        </div>
+        ${radioGroupHtml("t4", [
+          { val: "A", text: "The reason why attempts to create the perfect city always fail" },
+          { val: "B", text: "An urban ideal designed for an imperfect world" },
+          { val: "C", text: "A conflict between reality and imitation" }
+        ])}
+      `);
+
+      // Task 5
+      html += wrapTaskCard(5, "Main Idea", "Check Your Prediction: Auroville", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Read the full paragraph and check your answer.</p>
+        <div class="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base leading-relaxed">
+          In today's world of conflict, greed and constant struggles for power, Auroville - aka 'the City of Dawn' - claims on its website that it was planned and built to create the ultimate model of unity, peace and harmony that can be projected across all humanity. It has no government, no one owns any property, and money rarely, if ever, changes hands. There is no leader and rules do not exist. While most experiments at creating the perfect city do not meet with success, the majority of Auroville's residents believe their city to be an exception. Although its critics point to the fact that levels of crime have been creeping up for some years now, its citizens choose to remain there, still believing in its utopian dream, still following its path towards a better world.
+        </div>
+        <div>
+          <label for="t5-notes" class="block text-sm font-bold text-barcaBlue dark:text-sky-300 mb-2">Reflection: Does the full paragraph confirm Heading B? Why?</label>
+          <textarea id="t5-notes" rows="3" placeholder="Write a short sentence confirming your answer..."
+            class="shiny-blue w-full p-3.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"></textarea>
+        </div>
+      `);
+
+      // Task 6
+      html += wrapTaskCard(6, "Matching Headings", "Longyearbyen Opening Sentence", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Read this opening sentence about Longyearbyen. Which heading seems to fit this sentence best?</p>
+        <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base italic leading-relaxed">
+          "Longyearbyen, Norway, holds the record for being the furthest north city in the world, boasting the world's most northerly school, airport and university."
+        </div>
+        ${radioGroupHtml("t6", [
+          { val: "A", text: "An unwelcoming place to die" },
+          { val: "B", text: "A city at the top of the world" },
+          { val: "C", text: "An unusual approach to regulation" }
+        ])}
+      `);
+
+      // Task 7
+      html += wrapTaskCard(7, "Matching Headings", "Longyearbyen Full Paragraph", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Now read the full paragraph and think about the overall message of the paragraph. Which heading now best fits the paragraph?</p>
+        <div class="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base leading-relaxed">
+          ${LONGYEARBYEN_SENTENCES.join(" ")}
+        </div>
+        ${radioGroupHtml("t7", [
+          { val: "A", text: "An unwelcoming place to die" },
+          { val: "B", text: "A city at the top of the world" },
+          { val: "C", text: "An unusual approach to regulation" }
+        ])}
+      `);
+
+      // Task 8 (Clickable Sentences)
+      const lyClickable = LONGYEARBYEN_SENTENCES.map((s, idx) =>
+        `<span class="sentence-btn" data-task="8" data-idx="${idx}" onclick="selectSentence(8, ${idx})">${s}</span>`
+      ).join(" ");
+      html += wrapTaskCard(8, "Main Idea", "Underline the Main Topic Sentence", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Click the sentence below to <strong>underline</strong> the main topic sentence in the paragraph about Longyearbyen.</p>
+        <div class="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base leading-relaxed">
+          ${lyClickable}
+        </div>
+        <input type="hidden" id="t8-selected" value="-1" />
+      `);
+
+      // Task 9
+      html += wrapTaskCard(9, "Matching Headings", "Find Matching Words (Marloth Park)", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Read the first sentence of the next paragraph about Marloth Park in South Africa. Find words or phrases that correspond to the underlined words in headings A–C below.</p>
+        <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base italic leading-relaxed">
+          "Despite the fact the town of Marloth Park is close to the Kruger National Park, one of the largest game reserves in Africa, and despite the constant threat of visits from wild animals such as lions and hippopotamuses, its anxious residents are not allowed to build fences around their houses to keep out their neighbours."
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label for="t9-a" class="block text-sm font-bold text-slate-800 dark:text-slate-100 mb-1.5">A. An unusual approach to <u>regulation</u></label>
+            <input id="t9-a" type="text" placeholder="Type matching phrase from the sentence..." class="shiny-blue w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="t9-b" class="block text-sm font-bold text-slate-800 dark:text-slate-100 mb-1.5">B. Dealing with the occasional <u>dangers of the wild</u></label>
+            <input id="t9-b" type="text" placeholder="Type matching phrase from the sentence..." class="shiny-blue w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="t9-c" class="block text-sm font-bold text-slate-800 dark:text-slate-100 mb-1.5">C. Where <u>humans and animals</u> cautiously <u>co-exist</u></label>
+            <input id="t9-c" type="text" placeholder="Type matching phrases from the sentence..." class="shiny-blue w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white" />
+          </div>
+        </div>
+      `);
+
+      // Task 10
+      html += wrapTaskCard(10, "Matching Headings", "Focus on Adverbs & Adjectives", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Now focus on the adverbs and adjectives in the headings. Which heading is <strong>no longer a possible answer</strong>?</p>
+        ${radioGroupHtml("t10", [
+          { val: "A", text: "An unusual approach to regulation" },
+          { val: "B", text: "Dealing with the occasional dangers of the wild" },
+          { val: "C", text: "Where humans and animals cautiously co-exist" }
+        ])}
+      `);
+
+      // Task 11
+      html += wrapTaskCard(11, "Matching Headings", "Marloth Park Full Paragraph", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Read the rest of the paragraph and decide on your answer (A, B, or C).</p>
+        <div class="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base leading-relaxed">
+          ${MARLOTH_SENTENCES.join(" ")}
+        </div>
+        ${radioGroupHtml("t11", [
+          { val: "A", text: "An unusual approach to regulation" },
+          { val: "B", text: "Dealing with the occasional dangers of the wild" },
+          { val: "C", text: "Where humans and animals cautiously co-exist" }
+        ])}
+      `);
+
+      // Task 12 (Clickable Sentences)
+      const mpClickable = MARLOTH_SENTENCES.map((s, idx) =>
+        `<span class="sentence-btn" data-task="12" data-idx="${idx}" onclick="selectSentence(12, ${idx})">${s}</span>`
+      ).join(" ");
+      html += wrapTaskCard(12, "Main Idea", "Identify the Main Topic Sentence (Marloth Park)", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Click the sentence below to <strong>underline</strong> the main topic sentence in the Marloth Park paragraph.</p>
+        <div class="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base leading-relaxed">
+          ${mpClickable}
+        </div>
+        <input type="hidden" id="t12-selected" value="-1" />
+      `);
+
+      // Task 13 (Image4)
+      html += wrapTaskCard(13, "Main Idea", "Notes on Hallstat", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Some paragraphs have no clear topic sentence. Read this paragraph about Hallstat and make notes about its main idea.</p>
+        <div class="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-l-4 border-barcaBlue text-sm sm:text-base leading-relaxed">
+          The real Hallstat is in Austria and is proud to be a traditional UNESCO* World Heritage Site. The Chinese Hallstat is a carbon copy, built in Guangdong province, China, by a millionaire who sponsored the construction of the imitation town. It cost approximately $940 million to build, and looks exactly like the real Hallstat, all the way down to its wooden houses, its narrow streets, and its funicular railway. When the residents of Austria's Hallstat (including the mayor) were invited to visit it, they expressed pride that their town was considered so improbably beautiful that it had been reproduced in its entirety, but they still had cause for complaint. Originally, the Chinese company had promised to meet with the Austrian residents to confirm that they were happy for their homes to be copied; instead, they simply sent their employees to Austria to fake photos, and they returned home to China without speaking to a single resident of the original Hallstat.
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">*United Nations Educational, Scientific and Cultural Organization</p>
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+          <img src="Image4.jpg" alt="Hallstat Austria & China (Image4.jpg)" class="worksheet-img shadow-md"
+            onerror="handleImageError(this, 'Image4.jpg', 'Task 13 Hallstat Image')" />
+        </div>
+        <div>
+          <label for="t13-notes" class="block text-sm font-bold text-barcaBlue dark:text-sky-300 mb-2">Your notes on the main idea:</label>
+          <textarea id="t13-notes" rows="3" placeholder="Summarize what this paragraph is mainly about..."
+            class="shiny-blue w-full p-3.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"></textarea>
+        </div>
+      `);
+
+      // Task 14
+      html += wrapTaskCard(14, "Matching Headings", "Hallstat Correct Heading", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Use your notes to help you choose the correct heading.</p>
+        ${radioGroupHtml("t14", [
+          { val: "A", text: "A conflict between reality and imitation" },
+          { val: "B", text: "The importance of official recognition" },
+          { val: "C", text: "The result of encouraging wider investment" }
+        ])}
+      `);
+
+      // Task 15
+      html += wrapTaskCard(15, "Prefixes", "Identify Prefixes & Meanings", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Identify the prefixes in the underlined words. Then work out a general meaning for each.</p>
+        <div class="space-y-3 text-sm font-medium bg-blue-50/70 dark:bg-slate-800 p-4 rounded-xl border-l-4 border-barcaBlue">
+          <p>A. An <u>un</u>usual approach to regulation</p>
+          <p>B. An urban ideal designed for an <u>im</u>perfect world</p>
+          <p>C. Where humans and animals cautiously <u>co-</u>exist</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="space-y-2">
+            <label class="text-sm font-bold text-barcaBlue dark:text-sky-300">unusual</label>
+            <input id="t15-p1" type="text" placeholder="Prefix" class="shiny-blue w-full px-3 py-2 bg-white dark:bg-slate-900 text-sm" />
+            <input id="t15-m1" type="text" placeholder="General Meaning" class="shiny-blue w-full px-3 py-2 bg-white dark:bg-slate-900 text-sm" />
+          </div>
+          <div class="space-y-2">
+            <label class="text-sm font-bold text-barcaBlue dark:text-sky-300">imperfect</label>
+            <input id="t15-p2" type="text" placeholder="Prefix" class="shiny-blue w-full px-3 py-2 bg-white dark:bg-slate-900 text-sm" />
+            <input id="t15-m2" type="text" placeholder="General Meaning" class="shiny-blue w-full px-3 py-2 bg-white dark:bg-slate-900 text-sm" />
+          </div>
+          <div class="space-y-2">
+            <label class="text-sm font-bold text-barcaBlue dark:text-sky-300">co-exist</label>
+            <input id="t15-p3" type="text" placeholder="Prefix" class="shiny-blue w-full px-3 py-2 bg-white dark:bg-slate-900 text-sm" />
+            <input id="t15-m3" type="text" placeholder="General Meaning" class="shiny-blue w-full px-3 py-2 bg-white dark:bg-slate-900 text-sm" />
+          </div>
+        </div>
+      `);
+
+      // Task 16
+      const prefixRows = PREFIX_LIST.map(p => `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <div class="sm:col-span-2 font-display font-extrabold text-barcaBlue dark:text-barcaGold">${p.label}</div>
+          <div class="sm:col-span-5">
+            <input id="t16-m-${p.key}" type="text" placeholder="General meaning..." class="shiny-blue w-full px-3 py-2 bg-white dark:bg-slate-900 text-sm" />
+          </div>
+          <div class="sm:col-span-5">
+            <input id="t16-e-${p.key}" type="text" placeholder="Example word(s)..." class="shiny-blue w-full px-3 py-2 bg-white dark:bg-slate-900 text-sm" />
+          </div>
+        </div>
+      `).join("");
+      html += wrapTaskCard(16, "Prefixes", "Prefix Meanings & Examples", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">With a partner, think of some words that begin with the prefixes below. Then discuss what the general meaning of each prefix is.</p>
+        <div class="space-y-2.5">${prefixRows}</div>
+      `);
+
+      // Task 17
+      html += wrapTaskCard(17, "Prefixes", "Change Words Using Prefixes", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Using the correct prefixes from Task 16, change the words in <strong>CAPITALS</strong> into the correct forms.</p>
+        <div class="space-y-4">
+          <div>
+            <label for="t17-a" class="block text-sm font-medium mb-1.5"><strong>A.</strong> The tourist brochure for Marloth Park ensures that visitors are <strong>WARN</strong> about the wild animals they may encounter walking the streets.</label>
+            <input id="t17-a" type="text" placeholder="Correct form of WARN..." class="shiny-blue w-full sm:w-80 px-3.5 py-2.5 bg-white dark:bg-slate-900" />
+          </div>
+          <div>
+            <label for="t17-b" class="block text-sm font-medium mb-1.5"><strong>B.</strong> One thing you can always be sure of in Longyearbyen - the cemeteries will never be <strong>POPULATE</strong>.</label>
+            <input id="t17-b" type="text" placeholder="Correct form of POPULATE..." class="shiny-blue w-full sm:w-80 px-3.5 py-2.5 bg-white dark:bg-slate-900" />
+          </div>
+          <div>
+            <label for="t17-c" class="block text-sm font-medium mb-1.5"><strong>C.</strong> The residents of Hallstat believed that they would be consulted by the company building a copy of their town - but it turns out they were <strong>INFORM</strong>.</label>
+            <input id="t17-c" type="text" placeholder="Correct form of INFORM..." class="shiny-blue w-full sm:w-80 px-3.5 py-2.5 bg-white dark:bg-slate-900" />
+          </div>
+          <div>
+            <label for="t17-d" class="block text-sm font-medium mb-1.5"><strong>D.</strong> Auroville was founded according to a(n) <strong>GOVERN</strong> system of rules and beliefs.</label>
+            <input id="t17-d" type="text" placeholder="Correct form of GOVERN..." class="shiny-blue w-full sm:w-80 px-3.5 py-2.5 bg-white dark:bg-slate-900" />
+          </div>
+        </div>
+      `);
+
+      // Task 18 (Cahokia)
+      const headingsListHtml = CAHOKIA_HEADINGS.map(h => `<li class="text-sm font-medium">${h.text}</li>`).join("");
+      const selectOptions = `<option value="">-- Choose heading --</option>` + CAHOKIA_HEADINGS.map(h => `<option value="${h.val}">${h.val}</option>`).join("");
+      const cahokiaInputs = CAHOKIA_PARAGRAPHS.map(p => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <label for="t18-${p.id}" class="font-bold text-sm text-barcaBlue dark:text-sky-300">${p.id}. Paragraph ${p.letter}</label>
+          <select id="t18-${p.id}" class="shiny-blue px-3 py-2 bg-white dark:bg-slate-900 text-sm font-bold">${selectOptions}</select>
+        </div>
+      `).join("");
+      const cahokiaTextHtml = CAHOKIA_PARAGRAPHS.map(p => `
+        <p class="text-sm sm:text-base leading-relaxed"><strong class="text-barcaGarnet dark:text-barcaGold">${p.letter}.</strong> ${p.text}</p>
+      `).join("");
+
+      html += wrapTaskCard(18, "Matching Headings", "Exam Skills: Cahokia", `
+        <p class="font-medium text-slate-700 dark:text-slate-200">Read the passage and answer questions 1–6. Choose the correct heading for each paragraph (A–F) from the list of headings below (i–viii).</p>
+        <div class="p-4 sm:p-5 rounded-xl bg-amber-50 dark:bg-slate-800 border-2 border-barcaGold/60">
+          <h3 class="font-display font-extrabold text-barcaBlue dark:text-barcaGold mb-2">List of Headings</h3>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-1.5">${headingsListHtml}</ul>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${cahokiaInputs}</div>
+        <div class="p-5 rounded-2xl bg-blue-50/70 dark:bg-slate-800/80 border-l-4 border-barcaBlue space-y-4">
+          <h3 class="font-display font-extrabold text-lg sm:text-xl text-center text-barcaBlue dark:text-sky-300">CAHOKIA - ANCESTOR OF TODAY'S CAPITAL CITIES</h3>
+          ${cahokiaTextHtml}
+        </div>
+      `);
+
+      container.innerHTML = html;
+    }
+
+    function selectSentence(taskId, idx) {
+      if (checkedTasks[taskId]) return;
+      document.getElementById(`t${taskId}-selected`).value = idx;
+      document.querySelectorAll(`.sentence-btn[data-task="${taskId}"]`).forEach(el => {
+        el.classList.toggle("selected", Number(el.dataset.idx) === idx);
+      });
+    }
+
+    // =========================================================================
+    // CHECK ANSWERS & LOCKING
+    // =========================================================================
+    function checkTask(id) {
+      if (checkedTasks[id]) return;
+      const fb = document.getElementById(`feedback-${id}`);
+      let earned = 0, max = 1, html = "", isGood = true;
+
+      if (id === 1) {
+        const val = document.getElementById("t1-notes").value.trim();
+        earned = val.length > 0 ? 1 : 0;
+        isGood = earned === 1;
+        html = `
+          <p class="font-extrabold mb-2">${isGood ? "✅ Great notes!" : "⚠️ No notes entered — review the Answer Key below:"}</p>
+          <div class="space-y-2 text-sm">
+            <p><strong>No article used for:</strong> individual islands (Mallorca); names of most countries (Spain, France, Germany, China); names of beaches (Alcudia Beach); names of cities/towns/regions (Palma de Mallorca, Algaida, Binissalem); names of mountains (Mount Everest, Mont Blanc).</p>
+            <p><strong>Use ‘the’ for:</strong> groups of islands (the Balearic Islands); coastal areas (the Valencian Coast); oceans and seas (the Mediterranean Sea, the Persian Gulf); nationalities (the Spanish, the Omanis, the Chinese); countries which are Republics, Kingdoms or Unions (the Republic of China, the United Kingdom, the United States of America); mountain ranges (the Tramuntanas, the Himalayas); geographical areas (the north east, the south west).</p>
+            <p><strong>Other geographical features:</strong> lakes (no article, usually begins with 'Lake', e.g., Lake Windermere); rivers (definite article before name of river, e.g., the Thames, the River Thames).</p>
+          </div>`;
+      } else if (id === 2) {
+        const val = document.getElementById("t2-notes").value.trim();
+        earned = val.length > 0 ? 1 : 0;
+        isGood = earned === 1;
+        html = `
+          <p class="font-extrabold mb-2">${isGood ? "✅ Paragraph submitted for self/peer check!" : "⚠️ No paragraph written."}</p>
+          <p class="text-sm font-bold mb-1">Self-Check Rubric:</p>
+          <ul class="list-disc pl-5 text-sm space-y-1">
+            <li>Did you omit 'the' for individual islands, cities, towns, beaches, single mountains, and most countries?</li>
+            <li>Did you use 'the' for oceans, seas, rivers, mountain ranges, island groups, coastal areas, and Unions/Kingdoms/Republics?</li>
+            <li>Did you swap with a partner and check spelling and punctuation?</li>
+          </ul>`;
+      } else if (id === 3) {
+        const val = document.getElementById("t3-notes").value.trim();
+        earned = val.length > 0 ? 1 : 0;
+        isGood = earned === 1;
+        html = `
+          <p class="font-extrabold mb-1">${isGood ? "✅ Good predictions!" : "⚠️ Tip: Always predict from the title before reading."}</p>
+          <p class="text-sm"><strong>Discussion Tips:</strong> Titles often reveal the theme (unusual, experimental, or remarkable cities around the world). Predicting vocabulary helps you match headings faster.</p>`;
+      } else if (id === 4) {
+        const sel = document.querySelector('input[name="t4"]:checked')?.value;
+        earned = sel === "B" ? 1 : 0;
+        isGood = earned === 1;
+        html = isGood
+          ? `<p class="font-extrabold">✅ Correct! Heading B.</p><p class="text-sm mt-1">“An urban ideal designed for an imperfect world” matches the contrast between today’s conflict/greed and Auroville’s goal of peace and harmony.</p>`
+          : `<p class="font-extrabold">❌ Incorrect. You chose ${sel || "nothing"}. Correct Answer: B</p><p class="text-sm mt-1"><strong>B.</strong> An urban ideal designed for an imperfect world.</p>`;
+      } else if (id === 5) {
+        const val = document.getElementById("t5-notes").value.trim();
+        earned = val.length > 0 ? 1 : 0;
+        isGood = earned === 1;
+        html = `<p class="font-extrabold">${isGood ? "✅ Confirmed!" : "ℹ️ Answer Confirmed:"}</p><p class="text-sm mt-1">Yes, the full paragraph confirms <strong>B: An urban ideal designed for an imperfect world</strong> because residents continue believing in its utopian dream despite critics.</p>`;
+      } else if (id === 6) {
+        const sel = document.querySelector('input[name="t6"]:checked')?.value;
+        earned = sel === "B" ? 1 : 0;
+        isGood = earned === 1;
+        html = isGood
+          ? `<p class="font-extrabold">✅ Correct! Heading B.</p><p class="text-sm mt-1">From the opening sentence alone, “furthest north city in the world” matches <em>A city at the top of the world</em>.</p>`
+          : `<p class="font-extrabold">❌ Incorrect. Correct Answer: B</p><p class="text-sm mt-1"><strong>B.</strong> A city at the top of the world.</p>`;
+      } else if (id === 7) {
+        const sel = document.querySelector('input[name="t7"]:checked')?.value;
+        earned = sel === "C" ? 1 : 0;
+        isGood = earned === 1;
+        html = `<p class="font-extrabold">${isGood ? "✅ Correct! Heading C." : `❌ Incorrect. You chose ${sel || "nothing"}. Correct Answer: C`}</p>
+          <p class="text-sm mt-1">The best heading is <strong>C: An unusual approach to regulation</strong>, because the paragraph talks about other examples of rules and laws that could be seen as unusual. It is not A because the text tells us that it is forbidden to die here.</p>`;
+      } else if (id === 8) {
+        const sel = Number(document.getElementById("t8-selected").value);
+        earned = sel === LONGYEARBYEN_CORRECT_IDX ? 1 : 0;
+        isGood = earned === 1;
+        document.querySelectorAll('.sentence-btn[data-task="8"]').forEach(btn => {
+          const i = Number(btn.dataset.idx);
+          if (i === LONGYEARBYEN_CORRECT_IDX) btn.classList.add("correct-sentence");
+          else if (i === sel && sel !== LONGYEARBYEN_CORRECT_IDX) btn.classList.add("wrong-sentence");
+        });
+        html = `<p class="font-extrabold">${isGood ? "✅ Spot on!" : "❌ Not quite."}</p>
+          <p class="text-sm mt-1"><strong>Answer Key:</strong> “But what really sets it apart is that it can also lay claim to some of the world's strangest rules.”</p>`;
+      } else if (id === 9) {
+        max = 3;
+        const a = document.getElementById("t9-a").value.toLowerCase();
+        const b = document.getElementById("t9-b").value.toLowerCase();
+        const c = document.getElementById("t9-c").value.toLowerCase();
+        if (a.includes("not allowed") || a.includes("fences")) earned++;
+        if (b.includes("threat") || b.includes("wild animals")) earned++;
+        if (c.includes("lions") || c.includes("residents") || c.includes("neighbours") || c.includes("keep out")) earned++;
+        isGood = earned >= 2;
+        html = `<p class="font-extrabold">Score: ${earned} / 3</p>
+          <ul class="list-disc pl-5 text-sm mt-1 space-y-1">
+            <li><strong>A. regulation</strong> = not allowed to build fences around their houses</li>
+            <li><strong>B. dangers of the wild</strong> = the constant threat of visits from wild animals</li>
+            <li><strong>C. humans and animals / co-exist</strong> = lions and hippopotamuses [and] anxious residents; residents are not allowed to ... keep out their neighbours</li>
+          </ul>`;
+      } else if (id === 10) {
+        const sel = document.querySelector('input[name="t10"]:checked')?.value;
+        earned = sel === "B" ? 1 : 0;
+        isGood = earned === 1;
+        html = `<p class="font-extrabold">${isGood ? "✅ Correct! Heading B is eliminated." : `❌ Incorrect. Correct Answer: B`}</p>
+          <p class="text-sm mt-1"><strong>A</strong> is still possible. <strong>B</strong> is no longer possible as <em>occasional</em> contradicts ‘the constant threat’. <strong>C</strong> is most likely as it paraphrases the sentence.</p>`;
+      } else if (id === 11) {
+        const sel = document.querySelector('input[name="t11"]:checked')?.value;
+        earned = sel === "C" ? 1 : 0;
+        isGood = earned === 1;
+        html = `<p class="font-extrabold">${isGood ? "✅ Correct! Heading C." : `❌ Incorrect. Correct Answer: C`}</p>
+          <p class="text-sm mt-1"><strong>C. Where humans and animals cautiously co-exist</strong> best matches the full paragraph.</p>`;
+      } else if (id === 12) {
+        const sel = Number(document.getElementById("t12-selected").value);
+        earned = sel === MARLOTH_CORRECT_IDX ? 1 : 0;
+        isGood = earned === 1;
+        document.querySelectorAll('.sentence-btn[data-task="12"]').forEach(btn => {
+          const i = Number(btn.dataset.idx);
+          if (i === MARLOTH_CORRECT_IDX) btn.classList.add("correct-sentence");
+          else if (i === sel && sel !== MARLOTH_CORRECT_IDX) btn.classList.add("wrong-sentence");
+        });
+        html = `<p class="font-extrabold">${isGood ? "✅ Spot on!" : "❌ Not quite."}</p>
+          <p class="text-sm mt-1"><strong>Answer Key:</strong> “Everywhere in Marloth Park, a wary understanding exists between man and beast.”</p>`;
+      } else if (id === 13) {
+        const val = document.getElementById("t13-notes").value.trim();
+        earned = val.length > 0 ? 1 : 0;
+        isGood = earned === 1;
+        html = `<p class="font-extrabold">${isGood ? "✅ Notes recorded!" : "⚠️ No notes entered."}</p>
+          <p class="text-sm mt-1"><strong>Main Idea Summary:</strong> A Chinese company built an exact $940m copy of Hallstat, Austria without asking residents first—creating mixed feelings of pride and complaint.</p>`;
+      } else if (id === 14) {
+        const sel = document.querySelector('input[name="t14"]:checked')?.value;
+        earned = sel === "A" ? 1 : 0;
+        isGood = earned === 1;
+        html = `<p class="font-extrabold">${isGood ? "✅ Correct! Heading A." : `❌ Incorrect. Correct Answer: A`}</p>
+          <p class="text-sm mt-1">Heading <strong>A – A conflict between reality and imitation</strong> – is correct.</p>`;
+      } else if (id === 15) {
+        max = 3;
+        const p1 = (document.getElementById("t15-p1").value + " " + document.getElementById("t15-m1").value).toLowerCase();
+        const p2 = (document.getElementById("t15-p2").value + " " + document.getElementById("t15-m2").value).toLowerCase();
+        const p3 = (document.getElementById("t15-p3").value + " " + document.getElementById("t15-m3").value).toLowerCase();
+        if (p1.includes("un") && (p1.includes("not") || p1.includes("opp"))) earned++;
+        if (p2.includes("im") && p2.includes("not")) earned++;
+        if (p3.includes("co") && p3.includes("together")) earned++;
+        isGood = earned >= 2;
+        html = `<p class="font-extrabold">Score: ${earned} / 3</p>
+          <ul class="list-disc pl-5 text-sm mt-1">
+            <li><strong>un-</strong> = not / opposite</li>
+            <li><strong>im-</strong> = not</li>
+            <li><strong>co-</strong> = together</li>
+          </ul>`;
+      } else if (id === 16) {
+        max = 10;
+        PREFIX_LIST.forEach(p => {
+          const m = document.getElementById(`t16-m-${p.key}`).value.trim();
+          const e = document.getElementById(`t16-e-${p.key}`).value.trim();
+          if (m.length > 0 && e.length > 0) earned++;
+        });
+        isGood = earned >= 7;
+        const keyList = PREFIX_LIST.map(p => `<li><strong>${p.label}</strong> = ${p.meaning} (${p.examples})</li>`).join("");
+        html = `<p class="font-extrabold mb-1">Score: ${earned} / 10 completed pairs</p><ul class="list-disc pl-5 text-sm grid grid-cols-1 md:grid-cols-2 gap-1">${keyList}</ul>`;
+      } else if (id === 17) {
+        max = 4;
+        const a = document.getElementById("t17-a").value.trim().toLowerCase();
+        const b = document.getElementById("t17-b").value.trim().toLowerCase();
+        const c = document.getElementById("t17-c").value.trim().toLowerCase();
+        const d = document.getElementById("t17-d").value.trim().toLowerCase();
+        if (a === "forewarned" || a === "pre-warned" || a === "prewarned") earned++;
+        if (b === "overpopulated") earned++;
+        if (c === "misinformed") earned++;
+        if (d === "anti-government" || d === "anti-governmental" || d === "antigovernment" || d === "antigovernmental") earned++;
+        isGood = earned >= 3;
+        html = `<p class="font-extrabold">Score: ${earned} / 4</p>
+          <ul class="list-disc pl-5 text-sm mt-1">
+            <li><strong>A.</strong> forewarned (also accept pre-warned)</li>
+            <li><strong>B.</strong> overpopulated</li>
+            <li><strong>C.</strong> misinformed</li>
+            <li><strong>D.</strong> anti-government(al)</li>
+          </ul>`;
+      } else if (id === 18) {
+        max = 6;
+        const details = CAHOKIA_PARAGRAPHS.map(p => {
+          const val = document.getElementById(`t18-${p.id}`).value;
+          const ok = val === p.ans;
+          if (ok) earned++;
+          return `<li>${ok ? "✅" : "❌"} <strong>${p.id}. Paragraph ${p.letter}:</strong> Your answer: <em>${val || "blank"}</em> | Key: <strong>${p.ans}</strong></li>`;
+        }).join("");
+        isGood = earned >= 4;
+        html = `<p class="font-extrabold mb-1">Exam Skills Score: ${earned} / 6</p><ul class="text-sm space-y-1">${details}</ul>`;
+      }
+
+      fb.className = `rounded-2xl p-4 sm:p-5 border-2 text-sm sm:text-base ${
+        isGood
+          ? "bg-emerald-50 border-emerald-400 text-emerald-950 dark:bg-emerald-950/60 dark:border-emerald-600 dark:text-emerald-100"
+          : "bg-rose-50 border-rose-400 text-rose-950 dark:bg-rose-950/60 dark:border-rose-600 dark:text-rose-100"
+      }`;
+      fb.innerHTML = html;
+      fb.classList.remove("hidden");
+
+      checkedTasks[id] = true;
+      const meta = TASK_META.find(m => m.id === id);
+      taskScores[id] = { earned, max: meta.max, skill: meta.skill, status: earned === max ? "Perfect" : earned > 0 ? "Partial" : "Needs Review" };
+
+      lockSectionInputs(id);
+      updateProgress();
+      showToast(`Task ${id} checked & locked! (${earned}/${max})`, isGood ? "success" : "info");
+    }
+
+    // =========================================================================
+    // SUBMIT WORKSHEET & ANALYTICS DASHBOARD
+    // =========================================================================
+    function submitWorksheet() {
+      document.querySelectorAll(".activity-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("resultsDashboard").classList.remove("hidden");
+
+      let totalEarned = 0, totalMax = 0, completedCount = 0;
+      const skillTotals = {
+        "Articles": { earned: 0, max: 0 },
+        "Main Idea": { earned: 0, max: 0 },
+        "Matching Headings": { earned: 0, max: 0 },
+        "Prefixes": { earned: 0, max: 0 }
+      };
+
+      const tbody = document.getElementById("resultsTableBody");
+      tbody.innerHTML = "";
+
+      TASK_META.forEach(meta => {
+        totalMax += meta.max;
+        skillTotals[meta.skill].max += meta.max;
+        const ts = taskScores[meta.id];
+        if (ts) {
+          completedCount++;
+          totalEarned += ts.earned;
+          skillTotals[meta.skill].earned += ts.earned;
+        }
+        const statusBadge = ts
+          ? (ts.earned === meta.max
+              ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Checked</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Review</span>`)
+          : `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300">Unchecked</span>`;
+        tbody.innerHTML += `
+          <tr>
+            <td class="p-3 font-bold">Task ${meta.id}: <span class="font-normal">${meta.title}</span></td>
+            <td class="p-3">${meta.skill}</td>
+            <td class="p-3 text-center">${statusBadge}</td>
+            <td class="p-3 text-center font-extrabold">${ts ? ts.earned : 0} / ${meta.max}</td>
+          </tr>`;
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      const studentName = document.getElementById("studentName").value.trim() || "Student Name Not Entered";
+      const studentDate = document.getElementById("studentDate").value || "Date Not Selected";
+
+      let grade = "D", badge = "Keep Practicing!";
+      if (pct >= 90) { grade = "A"; badge = "Champions League Level! 🏆"; }
+      else if (pct >= 80) { grade = "B"; badge = "Strong Starter! ⚽"; }
+      else if (pct >= 70) { grade = "C"; badge = "Solid Effort! 💪"; }
+
+      document.getElementById("kpiScore").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("kpiPercent").textContent = `${pct}% Accuracy`;
+      document.getElementById("kpiGrade").textContent = grade;
+      document.getElementById("kpiBadge").textContent = badge;
+      document.getElementById("kpiCompleted").textContent = `${completedCount} / 18`;
+      document.getElementById("kpiStatus").textContent = completedCount === 18 ? "All Tasks Complete" : `${18 - completedCount} Unchecked`;
+      document.getElementById("kpiStudent").textContent = studentName;
+      document.getElementById("kpiDate").textContent = studentDate;
+      document.getElementById("reportMeta").textContent = `${studentName} • ${studentDate} • IELTS 3 Unit 1 Reading`;
+
+      document.getElementById("overallFeedbackText").textContent =
+        pct >= 85
+          ? `Outstanding work, ${studentName}! You scored ${pct}% across the worksheet, showing strong command of matching headings, topic sentences, and prefixes. Keep sharpening your exam timing for IELTS Band 7+!`
+          : `Good effort, ${studentName}! You scored ${pct}% (${completedCount}/18 tasks checked). Focus on reading the entire paragraph before choosing a heading, watching out for qualifying adverbs like 'occasional' vs 'constant', and practicing prefix meanings.`;
+
+      buildRecommendations(skillTotals, completedCount, totalEarned, totalMax);
+      renderCharts(skillTotals, totalEarned, totalMax, completedCount);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildRecommendations(skillTotals, completedCount) {
+      const pctOf = s => skillTotals[s].max ? Math.round((skillTotals[s].earned / skillTotals[s].max) * 100) : 0;
+      const recs = [
+        `1. <strong>Articles Mastery (${pctOf("Articles")}%):</strong> Review when to omit <em>the</em> (single islands, cities, beaches, most countries) versus when to use it (seas, mountain ranges, island groups, Unions/Republics).`,
+        `2. <strong>Read Past the Topic Sentence (${pctOf("Matching Headings")}%):</strong> In Task 6 vs. 7 (Longyearbyen), the opening sentence alone can be a trap. Always read the whole paragraph before locking in a heading.`,
+        `3. <strong>Spot Qualifying Words:</strong> Watch adverbs and adjectives such as <em>occasional</em> vs. <em>constant</em> (Task 10). One wrong modifier can eliminate a tempting heading immediately.`,
+        `4. <strong>Locate Topic Sentences Fast (${pctOf("Main Idea")}%):</strong> Check both the second sentence (Longyearbyen) and the final sentence (Marloth Park). Topic sentences do not always appear first.`,
+        `5. <strong>Summarize Paragraphs Without Topic Sentences:</strong> Like in Task 13 (Hallstat), write a 1-sentence note summarizing the main conflict or contrast before looking at the heading options.`,
+        `6. <strong>Expand Your Prefix Bank (${pctOf("Prefixes")}%):</strong> Practice grouping prefixes by meaning—negation (<em>un-, im-, non-, anti-</em>), time (<em>pre-, fore-, post-</em>), and degree (<em>over-, under-, multi-</em>).`,
+        `7. <strong>Check Word Forms in Context:</strong> In Task 17, pay attention to tense and grammar endings (e.g., <em>forewarned, overpopulated, misinformed</em>) after adding a prefix.`,
+        completedCount < 18
+          ? `8. <strong>Complete Remaining Tasks:</strong> You still have <strong>${18 - completedCount} unchecked task(s)</strong>. Return to the worksheet to finish and check every activity for maximum IELTS preparation.`
+          : `8. <strong>Cahokia Exam Transfer:</strong> Apply your full checklist to timed 15-minute IELTS Reading passages: skim, underline keywords, eliminate distractors, and double-check your heading matches.`
+      ];
+
+      document.getElementById("recommendationsGrid").innerHTML = recs.map(r => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border-l-4 border-barcaBlue dark:border-barcaGold text-sm text-slate-800 dark:text-slate-100 leading-relaxed shadow-sm">
+          ${r}
+        </div>
+      `).join("");
+    }
+
+    function renderCharts(skillTotals, totalEarned, totalMax, completedCount) {
+      const isDark = document.documentElement.classList.contains("dark");
+      const textColor = isDark ? "#e2e8f0" : "#1e293b";
+      const gridColor = isDark ? "rgba(148,163,184,0.2)" : "rgba(100,116,139,0.18)";
+
+      // Destroy previous chart instances
+      if (charts.bar) charts.bar.destroy();
+      if (charts.doughnut) charts.doughnut.destroy();
+      if (charts.skills) charts.skills.destroy();
+
+      // Recompute if called from theme toggle
+      if (!skillTotals) {
+        totalEarned = 0; totalMax = 0; completedCount = 0;
+        skillTotals = { "Articles": { earned: 0, max: 0 }, "Main Idea": { earned: 0, max: 0 }, "Matching Headings": { earned: 0, max: 0 }, "Prefixes": { earned: 0, max: 0 } };
+        TASK_META.forEach(m => {
+          totalMax += m.max;
+          skillTotals[m.skill].max += m.max;
+          if (taskScores[m.id]) {
+            completedCount++;
+            totalEarned += taskScores[m.id].earned;
+            skillTotals[m.skill].earned += taskScores[m.id].earned;
+          }
+        });
+      }
+
+      // 1. Colorful Bar Chart by Task
+      const labels = TASK_META.map(m => `T${m.id}`);
+      const dataPct = TASK_META.map(m => taskScores[m.id] ? Math.round((taskScores[m.id].earned / m.max) * 100) : 0);
+      const barColors = dataPct.map(v => v === 100 ? "#10b981" : v >= 50 ? "#EDBB00" : v > 0 ? "#00a8ff" : "#A50044");
+
+      charts.bar = new Chart(document.getElementById("tasksBarChart"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Score (%)",
+            data: dataPct,
+            backgroundColor: barColors,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { color: textColor }, grid: { color: gridColor } },
+            x: { ticks: { color: textColor }, grid: { display: false } }
+          }
+        }
+      });
+
+      // 2. Doughnut Chart (Correct / Incorrect / Unanswered)
+      let attemptedMax = 0;
+      TASK_META.forEach(m => { if (taskScores[m.id]) attemptedMax += m.max; });
+      const incorrectPts = Math.max(0, attemptedMax - totalEarned);
+      const unansweredPts = Math.max(0, totalMax - attemptedMax);
+
+      charts.doughnut = new Chart(document.getElementById("distributionDoughnutChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["Correct Points", "Incorrect Points", "Unanswered"],
+          datasets: [{
+            data: [totalEarned, incorrectPts, unansweredPts],
+            backgroundColor: ["#10b981", "#A50044", "#004D98"],
+            borderColor: isDark ? "#0f172a" : "#ffffff",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { color: textColor, font: { weight: "bold" } } } }
+        }
+      });
+
+      // 3. Horizontal Bar Chart (Skills Mastery)
+      const skillLabels = Object.keys(skillTotals);
+      const skillData = skillLabels.map(s => Math.round((skillTotals[s].earned / skillTotals[s].max) * 100));
+
+      charts.skills = new Chart(document.getElementById("skillsHorizontalChart"), {
+        type: "bar",
+        data: {
+          labels: skillLabels,
+          datasets: [{
+            label: "Mastery (%)",
+            data: skillData,
+            backgroundColor: ["#004D98", "#A50044", "#EDBB00", "#00a8ff"],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, max: 100, ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor, font: { weight: "bold" } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function closeResultsDashboard() {
+      document.getElementById("resultsDashboard").classList.add("hidden");
+      goToSection(currentSection);
+    }
+
+    // =========================================================================
+    // INIT ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("rochaTheme") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeIcon").textContent = "☀️";
+        document.getElementById("themeLabel").textContent = "Light Mode";
+      }
+      renderAllTasks();
+      buildNavPills();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
